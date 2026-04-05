@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tic Tac Toe</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f0f1a;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #00e5ff;
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 1.5rem;
+        }
+
+        .mode-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .mode-btn {
+            padding: 8px 16px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background: #1a1a2e;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            background: #00e5ff22;
+            border-color: #00e5ff;
+            color: #00e5ff;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 110px);
+            grid-template-rows: repeat(3, 110px);
+            gap: 10px;
+            margin: 0 auto 1.5rem;
+            width: fit-content;
+        }
+
+        .cell {
+            width: 110px;
+            height: 110px;
+            background: #1a1a2e;
+            border: 1px solid #333;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .cell:hover:not(.taken) {
+            background: #252540;
+            border-color: #555;
+        }
+
+        .cell.X { color: #00e5ff; }
+        .cell.O { color: #ff6b6b; }
+        .cell.win { background: #00e5ff22; border-color: #00e5ff; }
+
+        #status {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #ccc;
+            min-height: 28px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-box {
+            background: #1a1a2e;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 12px 20px;
+            min-width: 140px;
+        }
+
+        .stat-box .label {
+            font-size: 11px;
+            color: #888;
+            margin-bottom: 4px;
+        }
+
+        .stat-box .value {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #00e5ff;
+        }
+
+        .stat-box .sub {
+            font-size: 11px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background: #1a1a2e;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: #252540;
+            border-color: #555;
+        }
+
+        .log {
+            margin-top: 1.2rem;
+            font-size: 11px;
+            color: #555;
+            font-family: monospace;
+            text-align: left;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+            max-height: 80px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>AI Tic-Tac-Toe</h1>
+    <p class="subtitle">Minimax + Alpha-Beta Pruning | Python Flask Backend</p>
+
+    <div class="mode-row">
+        <button class="mode-btn active" onclick="setMode('ab')" id="btn-ab">Alpha-Beta</button>
+        <button class="mode-btn" onclick="setMode('minimax')" id="btn-mm">Pure Minimax</button>
+        <button class="mode-btn" onclick="setMode('pvp')" id="btn-pvp">Player vs Player</button>
+    </div>
+
+    <div class="board" id="board"></div>
+
+    <div id="status">Your turn — play X</div>
+
+    <div class="stats">
+        <div class="stat-box">
+            <div class="label">Algorithm</div>
+            <div class="value" id="algo-name">Alpha-Beta</div>
+            <div class="sub">AI mode</div>
+        </div>
+        <div class="stat-box">
+            <div class="label">Time taken</div>
+            <div class="value" id="time-val">—</div>
+            <div class="sub">milliseconds</div>
+        </div>
+        <div class="stat-box">
+            <div class="label">Nodes explored</div>
+            <div class="value" id="nodes-val">—</div>
+            <div class="sub">this move</div>
+        </div>
+    </div>
+
+    <div class="btn-row">
+        <button class="btn" onclick="restart()">Restart</button>
+    </div>
+
+    <div class="log" id="log"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
